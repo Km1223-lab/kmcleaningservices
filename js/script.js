@@ -1,141 +1,141 @@
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', () => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const hamburger = document.querySelector('.hamburger');
     const navMenu = document.querySelector('.nav-menu');
-    const navLinks = document.querySelectorAll('.nav-menu a');
 
     if (hamburger && navMenu) {
-        hamburger.addEventListener('click', function () {
-            navMenu.classList.toggle('active');
-            hamburger.classList.toggle('active');
+        // Use native button semantics while preserving the existing markup and styles.
+        let menuButton = hamburger;
+        if (hamburger.tagName !== 'BUTTON') {
+            menuButton = document.createElement('button');
+            menuButton.type = 'button';
+            menuButton.className = hamburger.className;
+            menuButton.innerHTML = hamburger.innerHTML;
+            hamburger.replaceWith(menuButton);
+        }
+
+        navMenu.id = navMenu.id || 'primary-navigation';
+        menuButton.setAttribute('aria-label', 'Toggle navigation menu');
+        menuButton.setAttribute('aria-controls', navMenu.id);
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.style.appearance = 'none';
+        menuButton.style.border = '0';
+        menuButton.style.background = 'transparent';
+        menuButton.style.padding = '0';
+
+        const closeMenu = (returnFocus = false) => {
+            navMenu.classList.remove('active');
+            menuButton.classList.remove('active');
+            menuButton.setAttribute('aria-expanded', 'false');
+            if (returnFocus) menuButton.focus();
+        };
+
+        menuButton.addEventListener('click', () => {
+            const isOpen = navMenu.classList.toggle('active');
+            menuButton.classList.toggle('active', isOpen);
+            menuButton.setAttribute('aria-expanded', String(isOpen));
         });
 
-        navLinks.forEach(link => {
-            link.addEventListener('click', function () {
-                navMenu.classList.remove('active');
-                hamburger.classList.remove('active');
-            });
+        navMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => closeMenu());
         });
 
-        document.addEventListener('click', function (event) {
-            const isClickInsideMenu = navMenu.contains(event.target);
-            const isClickInsideHamburger = hamburger.contains(event.target);
+        document.addEventListener('click', event => {
+            if (!navMenu.contains(event.target) && !menuButton.contains(event.target)) {
+                closeMenu();
+            }
+        });
 
-            if (!isClickInsideMenu && !isClickInsideHamburger && navMenu.classList.contains('active')) {
-                navMenu.classList.remove('active');
-                hamburger.classList.remove('active');
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && navMenu.classList.contains('active')) {
+                closeMenu(true);
             }
         });
     }
 
     const form = document.getElementById('contactForm');
     if (form) {
-        form.addEventListener('submit', function (event) {
-            const name = form.querySelector('input[name="name"]').value.trim();
-            const email = form.querySelector('input[name="email"]').value.trim();
-            const service = form.querySelector('select[name="service"]').value.trim();
-            const message = form.querySelector('textarea[name="message"]').value.trim();
+        const nameField = form.querySelector('[name="name"]');
+        const emailField = form.querySelector('[name="email"]');
+        const phoneField = form.querySelector('[name="phone"]');
+        const messageField = form.querySelector('[name="message"]');
 
-            if (!name || !email || !service || !message) {
-                alert('Please fill in all required fields.');
-                event.preventDefault();
-                return;
-            }
+        if (nameField) nameField.maxLength = 100;
+        if (emailField) emailField.maxLength = 254;
+        if (phoneField) phoneField.maxLength = 30;
+        if (messageField) messageField.maxLength = 5000;
 
+        // Web3Forms supports a botcheck honeypot. It must remain empty for legitimate users.
+        if (!form.querySelector('[name="botcheck"]')) {
+            const honeypot = document.createElement('input');
+            honeypot.type = 'text';
+            honeypot.name = 'botcheck';
+            honeypot.tabIndex = -1;
+            honeypot.autocomplete = 'off';
+            honeypot.setAttribute('aria-hidden', 'true');
+            honeypot.style.cssText = 'position:absolute;left:-10000px;width:1px;height:1px;';
+            form.appendChild(honeypot);
+        }
+
+        form.addEventListener('submit', event => {
+            const requiredFields = [nameField, emailField, form.querySelector('[name="service"]'), messageField];
+            const missingRequiredField = requiredFields.some(field => field && !field.value.trim());
             const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!emailPattern.test(email)) {
-                alert('Please enter a valid email address.');
+
+            if (missingRequiredField || (emailField && !emailPattern.test(emailField.value.trim()))) {
                 event.preventDefault();
-                return;
+                form.reportValidity();
+                if (emailField && !emailPattern.test(emailField.value.trim())) {
+                    emailField.setCustomValidity('Please enter a valid email address.');
+                    emailField.reportValidity();
+                    emailField.addEventListener('input', () => emailField.setCustomValidity(''), { once: true });
+                }
             }
         });
     }
+
+    const goToTopButton = document.createElement('button');
+    goToTopButton.type = 'button';
+    goToTopButton.id = 'goToTopBtn';
+    goToTopButton.setAttribute('aria-label', 'Scroll to top');
+    goToTopButton.title = 'Scroll to top';
+    goToTopButton.innerHTML = '<i class="fas fa-arrow-up" aria-hidden="true"></i>';
+    goToTopButton.style.cssText = [
+        'position:fixed', 'bottom:30px', 'right:30px', 'background:#1e40af',
+        'color:white', 'border:0', 'border-radius:50%', 'width:50px', 'height:50px',
+        'font-size:18px', 'cursor:pointer', 'display:none', 'z-index:999',
+        'box-shadow:0 4px 12px rgba(0,0,0,.15)'
+    ].join(';');
+    goToTopButton.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    });
+    document.body.appendChild(goToTopButton);
+
+    const navbar = document.querySelector('.navbar');
+    let scrollScheduled = false;
+    const updateOnScroll = () => {
+        if (navbar) {
+            navbar.style.boxShadow = window.scrollY > 50
+                ? '0 4px 12px rgba(0, 0, 0, 0.15)'
+                : '0 4px 6px rgba(0, 0, 0, 0.1)';
+        }
+        goToTopButton.style.display = window.scrollY > 300 ? 'block' : 'none';
+        scrollScheduled = false;
+    };
+    window.addEventListener('scroll', () => {
+        if (!scrollScheduled) {
+            window.requestAnimationFrame(updateOnScroll);
+            scrollScheduled = true;
+        }
+    }, { passive: true });
+    updateOnScroll();
 });
 
-function scrollToSection(sectionId) {
+// Kept on window for the existing inline call-to-action handlers.
+window.scrollToSection = function (sectionId) {
     const section = document.getElementById(sectionId);
     if (section) {
-        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        section.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
     }
-}
-
-window.addEventListener('scroll', function () {
-    const navLinks = document.querySelectorAll('.nav-menu a');
-    let currentSection = '';
-
-    const sections = document.querySelectorAll('section');
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-
-        if (window.scrollY >= sectionTop - 200) {
-            currentSection = section.getAttribute('id');
-        }
-    });
-
-    navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') && link.getAttribute('href').substring(1) === currentSection) {
-            link.classList.add('active');
-        }
-    });
-});
-
-window.addEventListener('scroll', function () {
-    const navbar = document.querySelector('.navbar');
-    if (navbar) {
-        if (window.scrollY > 50) {
-            navbar.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.15)';
-        } else {
-            navbar.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)';
-        }
-    }
-});
-
-if (!document.getElementById('goToTopBtn')) {
-    const button = document.createElement('button');
-    button.id = 'goToTopBtn';
-    button.innerHTML = '<i class="fas fa-arrow-up"></i>';
-    button.style.cssText = `
-        position: fixed;
-        bottom: 30px;
-        right: 30px;
-        background-color: #1e40af;
-        color: white;
-        border: none;
-        border-radius: 50%;
-        width: 50px;
-        height: 50px;
-        font-size: 18px;
-        cursor: pointer;
-        display: none;
-        z-index: 999;
-        transition: all 0.3s ease;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    `;
-
-    button.addEventListener('click', function () {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    button.addEventListener('mouseenter', function () {
-        this.style.backgroundColor = '#0ea5e9';
-        this.style.transform = 'scale(1.1)';
-    });
-
-    button.addEventListener('mouseleave', function () {
-        this.style.backgroundColor = '#1e40af';
-        this.style.transform = 'scale(1)';
-    });
-
-    document.body.appendChild(button);
-}
-
-window.addEventListener('scroll', function () {
-    const goToTopBtn = document.getElementById('goToTopBtn');
-    if (goToTopBtn) {
-        if (window.pageYOffset > 300) {
-            goToTopBtn.style.display = 'block';
-        } else {
-            goToTopBtn.style.display = 'none';
-        }
-    }
-});
+};
