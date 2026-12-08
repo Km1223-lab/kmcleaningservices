@@ -3,316 +3,121 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Professional cleaning services for homes and businesses in Kenya. Fast, reliable, and affordable.">
-    <meta name="keywords" content="cleaning services, home cleaning, office cleaning, professional cleaners, Kenya">
-    <title>KM Cleaning Services - Professional Cleaning Solutions in Kenya</title>
+    <meta name="description" content="Professional residential and commercial cleaning services in Nairobi and surrounding areas.">
+    <title>KM Cleaning Services | Nairobi, Kenya</title>
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="container">
-            <div class="nav-wrapper">
-                <div class="logo">
-                    <i class="fas fa-sparkles"></i>
-                    <span>KM Cleaning</span>
-                </div>
-                <ul class="nav-menu">
-                    <li><a href="#home" class="active">Home</a></li>
+    <header class="navbar">
+        <div class="container nav-wrapper">
+            <a class="logo" href="index.html" aria-label="KM Cleaning Services home">
+                <span class="logo-mark">KM</span>
+                <span>KM Cleaning Services</span>
+            </a>
+            <button class="hamburger" type="button" aria-label="Toggle navigation" aria-controls="primary-navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <nav aria-label="Primary navigation">
+                <ul class="nav-menu" id="primary-navigation">
                     <li><a href="#services">Services</a></li>
                     <li><a href="#about">About</a></li>
-                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#areas">Areas</a></li>
                     <li><a href="#contact">Contact</a></li>
+                    <li><a href="privacy.html">Privacy</a></li>
                 </ul>
-                <div class="hamburger">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-            </div>
+            </nav>
         </div>
-    </nav>
+    </header>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="container hero-layout">
-            <div class="hero-content">
-                <span class="eyebrow">Kenya's Trusted Cleaning Experts</span>
-                <h1>Bright spaces, spotless results.</h1>
-                <p>From peaceful homes to busy offices, we deliver dependable, detail-focused cleaning across Nairobi and Kenya.</p>
-                <div class="hero-buttons">
-                    <button class="btn btn-primary" onclick="scrollToSection('contact')">Get a Quote</button>
-                    <button class="btn btn-secondary" onclick="scrollToSection('services')">Our Services</button>
-                </div>
-                <div class="hero-stats">
-                    <div>
-                        <strong>10+</strong>
-                        <span>Years Experience</span>
-                    </div>
-                    <div>
-                        <strong>500+</strong>
-                        <span>Happy Clients</span>
-                    </div>
-                    <div>
-                        <strong>24/7</strong>
-                        <span>Quick Response</span>
+    <main>
+        <section class="hero" id="home">
+            <div class="container hero-layout">
+                <div class="hero-content">
+                    <p class="eyebrow">Nairobi &amp; surrounding areas</p>
+                    <h1>Clean spaces. Calm minds.</h1>
+                    <p>Reliable residential and commercial cleaning delivered by a professional team with careful attention to detail.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#contact">Request a quote</a>
+                        <a class="btn btn-secondary" href="#services">View services</a>
                     </div>
                 </div>
             </div>
-            <div class="hero-visual" aria-label="Cleaning service illustration">
-                <div class="orb orb-one"></div>
-                <div class="orb orb-two"></div>
-                <img src="assets/cleaning-hero.svg" alt="Professional home and office cleaning services illustration">
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Services Section -->
-    <section class="services" id="services">
-        <div class="container">
-            <h2>Our Services</h2>
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-home"></i>
-                    </div>
-                    <h3>Residential Cleaning</h3>
-                    <p>Professional home cleaning tailored to your needs. From regular maintenance to deep cleaning.</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-building"></i>
-                    </div>
-                    <h3>Commercial Cleaning</h3>
-                    <p>Keep your business premises clean and professional. We handle offices, retail spaces, and more.</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-soap"></i>
-                    </div>
-                    <h3>Deep Cleaning</h3>
-                    <p>Thorough cleaning service for every corner of your property. Perfect for move-in/move-out.</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-window-maximize"></i>
-                    </div>
-                    <h3>Window Cleaning</h3>
-                    <p>Crystal clear windows inside and out. We handle residential and commercial properties.</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-stairs"></i>
-                    </div>
-                    <h3>Carpet Cleaning</h3>
-                    <p>Professional carpet and upholstery cleaning using eco-friendly solutions.</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-check"></i>
-                    </div>
-                    <h3>Move-In/Out Cleaning</h3>
-                    <p>Complete cleaning service for moving day. We ensure your new space is spotless.</p>
+        <section class="services" id="services">
+            <div class="container">
+                <p class="eyebrow">Our services</p>
+                <h2>Cleaning solutions for every space</h2>
+                <div class="services-grid">
+                    <article class="service-card"><h3>Residential Cleaning</h3><p>Routine, one-off, deep cleaning and move-in or move-out services for homes and apartments.</p></article>
+                    <article class="service-card"><h3>Commercial Cleaning</h3><p>Flexible cleaning for offices, retail premises and shared commercial spaces.</p></article>
+                    <article class="service-card"><h3>Deep Cleaning</h3><p>Detailed cleaning for kitchens, bathrooms, appliances, floors and hard-to-reach areas.</p></article>
+                    <article class="service-card"><h3>Window Cleaning</h3><p>Interior and exterior window cleaning for residential and commercial properties.</p></article>
+                    <article class="service-card"><h3>Carpet &amp; Upholstery</h3><p>Cleaning for carpets, rugs, sofas and selected upholstered furnishings.</p></article>
+                    <article class="service-card"><h3>Post-Construction</h3><p>Dust and debris removal after renovations or building work to make the space ready to use.</p></article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- About Section -->
-    <section class="about" id="about">
-        <div class="container">
-            <div class="about-content">
-                <div class="about-text">
-                    <h2>About KM Cleaning Services</h2>
-                    <p>With over 10 years of experience in the cleaning industry across Kenya, KM Cleaning Services has built a reputation for excellence, reliability, and customer satisfaction.</p>
-                    <div class="about-features">
-                        <div class="feature">
-                            <i class="fas fa-check-circle"></i>
-                            <span>Experienced & Trained Staff</span>
-                        </div>
-                        <div class="feature">
-                            <i class="fas fa-check-circle"></i>
-                            <span>Eco-Friendly Products</span>
-                        </div>
-                        <div class="feature">
-                            <i class="fas fa-check-circle"></i>
-                            <span>Fully Insured</span>
-                        </div>
-                        <div class="feature">
-                            <i class="fas fa-check-circle"></i>
-                            <span>Flexible Scheduling</span>
-                        </div>
-                    </div>
+        <section class="about" id="about">
+            <div class="container about-layout">
+                <div>
+                    <p class="eyebrow">About us</p>
+                    <h2>Professional, dependable and detail-focused</h2>
+                    <p>KM Cleaning Services provides tailored cleaning services across Nairobi. Our goal is to make every visit straightforward, reliable and consistent.</p>
                 </div>
-                <div class="about-image">
-                    <img src="assets/work-visual.svg" alt="Cleaning team at work performing deep cleaning service">
+                <div class="about-list" aria-label="Service benefits">
+                    <p>Carefully planned cleaning</p>
+                    <p>Friendly customer support</p>
+                    <p>Flexible service scheduling</p>
+                    <p>Residential and commercial service</p>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Testimonials Section -->
-    <section class="testimonials" id="testimonials">
-        <div class="container">
-            <h2>What Our Clients Say</h2>
-            <div class="testimonials-grid">
-                <div class="testimonial-card">
-                    <div class="stars">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <p>"KM Cleaning Services transformed my home! Professional, punctual, and thorough. Highly recommended!"</p>
-                    <h4>Sarah Johnson</h4>
-                    <span>Residential Customer - Nairobi</span>
-                </div>
-                <div class="testimonial-card">
-                    <div class="stars">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <p>"We use KM Cleaning for our office. The team is reliable, discreet, and delivers excellent results every time."</p>
-                    <h4>Michael Chen</h4>
-                    <span>Business Owner - Westlands</span>
-                </div>
-                <div class="testimonial-card">
-                    <div class="stars">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <p>"Great value for money. The attention to detail is impressive. My windows have never looked better!"</p>
-                    <h4>Emma Williams</h4>
-                    <span>Residential Customer - Upper Hill</span>
-                </div>
+        <section class="areas" id="areas">
+            <div class="container">
+                <p class="eyebrow">Service areas</p>
+                <h2>Serving Nairobi and surrounding areas</h2>
+                <ul class="area-list">
+                    <li>Westlands</li><li>Kilimani</li><li>Karen</li><li>Lavington</li><li>Runda</li>
+                    <li>Kileleshwa</li><li>Nairobi CBD</li><li>Langata</li><li>Ruaka</li><li>Syokimau</li>
+                </ul>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Contact Section -->
-    <section class="contact" id="contact">
-        <div class="container">
-            <h2>Get In Touch</h2>
-            <div class="contact-wrapper">
-                <div class="contact-info">
-                    <div class="info-item">
-                        <i class="fas fa-phone"></i>
-                        <div>
-                            <h3>Phone</h3>
-                            <p><a href="tel:+254712345678">+254 712 345 678</a></p>
-                        </div>
-                    </div>
-                    <div class="info-item">
-                        <i class="fas fa-envelope"></i>
-                        <div>
-                            <h3>Email</h3>
-                            <p><a href="mailto:info@kmcleaningservice.uk">info@kmcleaningservice.uk</a></p>
-                        </div>
-                    </div>
-                    <div class="info-item">
-                        <i class="fas fa-globe"></i>
-                        <div>
-                            <h3>Website</h3>
-                            <p><a href="https://www.kmcleaningservice.uk">www.kmcleaningservice.uk</a></p>
-                        </div>
-                    </div>
-                    <div class="info-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <div>
-                            <h3>Service Area</h3>
-                            <p>Nairobi & Surrounding Regions</p>
-                        </div>
-                    </div>
-                    <div class="info-item">
-                        <i class="fas fa-clock"></i>
-                        <div>
-                            <h3>Hours</h3>
-                            <p>Mon - Fri: 7am - 6pm<br>Sat - Sun: 9am - 5pm</p>
-                        </div>
+        <section class="contact" id="contact">
+            <div class="container contact-layout">
+                <div>
+                    <p class="eyebrow">Get in touch</p>
+                    <h2>Request a cleaning quote</h2>
+                    <p>Send us an email or call to discuss your cleaning needs and preferred schedule.</p>
+                    <div class="contact-details">
+                        <p><strong>Email:</strong> <a href="mailto:info@kmcleaningservice.uk">info@kmcleaningservice.uk</a></p>
+                        <p><strong>Website:</strong> <a href="https://www.kmcleaningservice.uk">www.kmcleaningservice.uk</a></p>
+                        <p><strong>Service area:</strong> Nairobi and surrounding areas</p>
                     </div>
                 </div>
-
-                <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
-                    <input type="hidden" name="access_key" value="6c961991-cd1f-4cae-8861-bb6df38def96">
-                    <input type="hidden" name="subject" value="New cleaning quote request from KM Cleaning Services website">
-                    <input type="hidden" name="redirect" value="https://km1223-lab.github.io/kmcleaningservices/thank-you.html">
-
-                    <div class="form-group">
-                        <input type="text" name="name" placeholder="Your Name" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="email" name="email" placeholder="Your Email" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="tel" name="phone" placeholder="Your Phone">
-                    </div>
-                    <div class="form-group">
-                        <select name="service" required>
-                            <option value="">Select a Service</option>
-                            <option value="Residential Cleaning">Residential Cleaning</option>
-                            <option value="Commercial Cleaning">Commercial Cleaning</option>
-                            <option value="Deep Cleaning">Deep Cleaning</option>
-                            <option value="Window Cleaning">Window Cleaning</option>
-                            <option value="Carpet Cleaning">Carpet Cleaning</option>
-                            <option value="Move-In/Out Cleaning">Move-In/Out Cleaning</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <textarea name="message" placeholder="Tell us about your cleaning needs..." rows="5" required></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Send Inquiry</button>
-                </form>
+                <a class="btn btn-primary contact-button" href="mailto:info@kmcleaningservice.uk?subject=Cleaning%20quote%20request">Email us for a quote</a>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>KM Cleaning Services</h3>
-                    <p>Professional cleaning solutions you can trust.</p>
-                    <div class="social-links">
-                        <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
-                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
-                        <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                    </div>
-                </div>
-                <div class="footer-section">
-                    <h4>Quick Links</h4>
-                    <ul>
-                        <li><a href="#services">Services</a></li>
-                        <li><a href="#about">About Us</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                        <li><a href="privacy.html">Privacy Policy</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Service Areas</h4>
-                    <ul>
-                        <li><a href="#">Nairobi CBD</a></li>
-                        <li><a href="#">Westlands</a></li>
-                        <li><a href="#">Upper Hill</a></li>
-                        <li><a href="#">Karen</a></li>
-                    </ul>
-                </div>
+        <div class="container footer-content">
+            <div>
+                <h3>KM Cleaning Services</h3>
+                <p>Professional cleaning solutions in Nairobi, Kenya.</p>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 KM Cleaning Services Kenya. All rights reserved.</p>
-            </div>
+            <nav aria-label="Footer navigation">
+                <a href="#services">Services</a>
+                <a href="#about">About</a>
+                <a href="#areas">Areas</a>
+                <a href="privacy.html">Privacy Policy</a>
+            </nav>
         </div>
+        <div class="container footer-bottom">&copy; 2026 KM Cleaning Services. All rights reserved.</div>
     </footer>
-
     <script src="js/script.js"></script>
 </body>
 </html>
