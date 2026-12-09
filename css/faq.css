@@ -1,0 +1,24 @@
+.faq-section { background: var(--mint); }
+.faq-heading { max-width: 700px; margin-bottom: 38px; }
+.faq-heading h2 { margin: 0 0 15px; font-size: clamp(2.2rem, 4vw, 3.5rem); line-height: 1.06; letter-spacing: -.05em; }
+.faq-heading h2 span { color: var(--green-bright); }
+.faq-heading > p:last-child { max-width: 590px; margin: 0; color: var(--muted); }
+.faq-layout { display: grid; grid-template-columns: 1.35fr .65fr; gap: 28px; align-items: start; }
+.faq-list { display: grid; gap: 12px; }
+.faq-list details { border: 1px solid var(--line); border-radius: 10px; background: var(--white); box-shadow: 0 7px 25px rgba(7,59,50,.04); }
+.faq-list summary { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 20px; color: var(--green); font-weight: 800; cursor: pointer; list-style: none; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary span { flex: 0 0 32px; display: grid; width: 32px; height: 32px; place-items: center; border-radius: 50%; background: var(--lime); color: var(--green); font-size: 1.25rem; transition: transform .2s ease; }
+.faq-list details[open] summary span { transform: rotate(45deg); }
+.faq-list details p { margin: 0; padding: 0 20px 20px; color: var(--muted); line-height: 1.75; }
+.faq-quiz-card { position: sticky; top: 108px; padding: 28px; border-radius: 12px; background: var(--green); color: var(--white); }
+.faq-card-kicker { margin: 0 0 8px; color: var(--lime); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.faq-quiz-card h3 { margin: 0 0 8px; font-size: 1.45rem; }
+.faq-quiz-card > p:not(.faq-card-kicker) { margin: 0 0 18px; color: rgba(255,255,255,.75); }
+.quiz-choice { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; padding: 13px 14px; border: 1px solid rgba(255,255,255,.16); border-radius: 7px; background: rgba(255,255,255,.07); color: var(--white); text-decoration: none; font-size: .86rem; font-weight: 800; transition: background .2s ease, transform .2s ease; }
+.quiz-choice:hover { transform: translateX(4px); background: rgba(215,244,94,.14); border-color: rgba(215,244,94,.35); }
+.quiz-choice span { color: var(--lime); }
+@media (max-width: 720px) {
+    .faq-layout { grid-template-columns: 1fr; }
+    .faq-quiz-card { position: static; }
+}
