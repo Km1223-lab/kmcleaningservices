@@ -24,7 +24,8 @@ img { display: block; max-width: 100%; }
 .navbar.scrolled { box-shadow: 0 5px 22px rgba(7,59,50,0.1); }
 .nav-wrapper { min-height: 78px; display: flex; align-items: center; justify-content: space-between; }
 .logo { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; color: var(--green); letter-spacing: -0.02em; }
-.logo-mark { width: 42px; height: 42px; display: inline-grid; place-items: center; border-radius: 12px 4px 12px 4px; background: var(--green-bright); color: var(--lime); font-size: 0.9rem; }
+.logo-mark { width: 42px; height: 42px; display: inline-grid; place-items: center; border-radius: 12px 4px 12px 4px; background: var(--green-bright); color: var(--lime); font-size: 0.9rem; transform-origin: center; animation: logo-arrive .7s .15s both cubic-bezier(.2,.8,.2,1), logo-float 3.2s .85s ease-in-out infinite alternate; }
+.logo:hover .logo-mark { animation: logo-wiggle .55s ease-in-out; }
 .nav-menu { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
 .nav-menu a { text-decoration: none; color: var(--muted); font-size: 0.94rem; font-weight: 700; transition: color .2s ease; }
 .nav-menu a:hover { color: var(--green-bright); }
@@ -122,6 +123,9 @@ img { display: block; max-width: 100%; }
 .footer nav a:hover { color: var(--lime); }
 .footer-bottom { margin-top: 32px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.13); font-size: .79rem; }
 
+@keyframes logo-arrive { from { opacity: 0; transform: scale(.25) rotate(-20deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes logo-float { from { transform: translateY(0) rotate(-1deg); } to { transform: translateY(-3px) rotate(1deg); } }
+@keyframes logo-wiggle { 0%,100% { transform: rotate(0) scale(1); } 35% { transform: rotate(-8deg) scale(1.08); } 70% { transform: rotate(8deg) scale(1.08); } }
 @keyframes rise-in { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes image-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes gentle-zoom { from { transform: scale(1); } to { transform: scale(1.08); } }
