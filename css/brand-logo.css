@@ -1,0 +1,108 @@
+/* Shared animated KM brand mark for navigation and footer */
+.logo-mark,
+.logo > i.fa-sparkles {
+    position: relative;
+    z-index: 0;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-grid;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border-radius: 14px 5px 14px 5px;
+    background: transparent;
+    color: var(--lime);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: .88rem;
+    font-style: normal;
+    font-weight: 900;
+    letter-spacing: -.06em;
+    line-height: 1;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, .16);
+    box-shadow: 0 5px 16px rgba(8, 127, 91, .2);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.logo-mark::before,
+.logo > i.fa-sparkles::before {
+    position: absolute;
+    z-index: -2;
+    inset: -50%;
+    border-radius: inherit;
+    background: conic-gradient(from 0deg, #d7f45e, #22d3a0, #39b8ff, #ff8b67, #d7f45e);
+    content: '';
+    animation: brand-gradient-rotate 5s linear infinite;
+}
+
+.logo-mark::after,
+.logo > i.fa-sparkles::after {
+    position: absolute;
+    z-index: -1;
+    inset: 2px;
+    border-radius: 11px 3px 11px 3px;
+    background: linear-gradient(145deg, #087f5b, #073b32 78%);
+    content: '';
+}
+
+/* The older informational pages use a sparkle icon instead of the KM text mark. */
+.logo > i.fa-sparkles {
+    font-size: 0;
+}
+
+.logo > i.fa-sparkles::before {
+    content: '';
+}
+
+.logo > i.fa-sparkles::after {
+    content: 'KM';
+    display: grid;
+    place-items: center;
+    color: var(--lime);
+    font-size: .88rem;
+    font-weight: 900;
+    letter-spacing: -.06em;
+}
+
+.logo:hover .logo-mark,
+.logo:hover > i.fa-sparkles {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 8px 22px rgba(8, 127, 91, .3);
+}
+
+.footer-logo .logo-mark::after,
+.footer-logo > i.fa-sparkles::after {
+    background: linear-gradient(145deg, #0c8b67, #06443a 78%);
+}
+
+/* Keep the legacy page footer brand lockup aligned with the same animated mark. */
+.footer-section:first-child h3::before {
+    display: inline-grid;
+    width: 34px;
+    height: 34px;
+    margin-right: 10px;
+    place-items: center;
+    vertical-align: middle;
+    border: 2px solid transparent;
+    border-radius: 11px 4px 11px 4px;
+    background: linear-gradient(#073b32, #073b32) padding-box,
+                conic-gradient(#d7f45e, #22d3a0, #39b8ff, #ff8b67, #d7f45e) border-box;
+    color: var(--lime);
+    content: 'KM';
+    font-size: .7rem;
+    font-weight: 900;
+    letter-spacing: -.05em;
+    animation: brand-gradient-rotate 5s linear infinite;
+}
+
+@keyframes brand-gradient-rotate {
+    to { transform: rotate(1turn); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .logo-mark::before,
+    .logo > i.fa-sparkles::before,
+    .footer-section:first-child h3::before {
+        animation: none;
+    }
+}
