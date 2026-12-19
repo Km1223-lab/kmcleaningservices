@@ -20,6 +20,14 @@ document.addEventListener('DOMContentLoaded', function () {
         document.addEventListener('keydown', function (event) {
             if (event.key === 'Escape') setMenu(false);
         });
+
+        document.addEventListener('click', function (event) {
+            if (!navMenu.contains(event.target) && !hamburger.contains(event.target)) setMenu(false);
+        });
+
+        window.addEventListener('resize', function () {
+            if (window.innerWidth > 720) setMenu(false);
+        });
     }
 
     const navbar = document.querySelector('.navbar');

@@ -5,30 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="About KM Cleaning Services - Our story, mission, and values in Kenya">
     <title>About Us - KM Cleaning Services Kenya</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Primary navigation">
         <div class="container">
             <div class="nav-wrapper">
-                <div class="logo">
-                    <i class="fas fa-sparkles"></i>
-                    <span>KM Cleaning</span>
-                </div>
-                <ul class="nav-menu">
+                <a class="logo" href="index.html" aria-label="KM Cleaning Services home">
+                    <span class="logo-mark">KM</span><span>KM Cleaning Services</span>
+                </a>
+                <button class="hamburger" type="button" aria-label="Toggle navigation" aria-controls="primary-navigation" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <ul class="nav-menu" id="primary-navigation">
                     <li><a href="index.html">Home</a></li>
                     <li><a href="services.html">Services</a></li>
                     <li><a href="about.html" class="active">About</a></li>
-                    <li><a href="index.html#testimonials">Testimonials</a></li>
                     <li><a href="index.html#contact">Contact</a></li>
                 </ul>
-                <div class="hamburger">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
             </div>
         </div>
     </nav>
@@ -230,7 +226,7 @@
         <div class="container">
             <h2>Ready to Experience the KM Cleaning Difference?</h2>
             <p>Contact us today for a free, no-obligation quote</p>
-            <button class="btn btn-primary btn-lg" onclick="window.location.href='index.html#contact'">Get in Touch</button>
+            <a class="btn btn-primary btn-lg" href="index.html#contact">Get in Touch</a>
         </div>
     </section>
 
@@ -242,10 +238,8 @@
                     <h3>KM Cleaning Services</h3>
                     <p>Professional cleaning solutions you can trust.</p>
                     <div class="social-links">
-                        <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
-                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
-                        <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="mailto:info@kmcleaningservice.uk" title="Email"><i class="fas fa-envelope"></i></a>
+                        <a href="index.html#contact" title="Contact"><i class="fas fa-phone"></i></a>
                     </div>
                 </div>
                 <div class="footer-section">
@@ -260,15 +254,15 @@
                 <div class="footer-section">
                     <h4>Service Areas</h4>
                     <ul>
-                        <li><a href="#">Nairobi CBD</a></li>
-                        <li><a href="#">Westlands</a></li>
-                        <li><a href="#">Upper Hill</a></li>
-                        <li><a href="#">Karen</a></li>
+                        <li><a href="index.html#areas">Nairobi CBD</a></li>
+                        <li><a href="index.html#areas">Westlands</a></li>
+                        <li><a href="index.html#areas">Upper Hill</a></li>
+                        <li><a href="index.html#areas">Karen</a></li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2024 KM Cleaning Services Kenya. All rights reserved.</p>
+                <p>&copy; 2026 KM Cleaning Services Kenya. All rights reserved.</p>
             </div>
         </div>
     </footer>
