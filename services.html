@@ -7,6 +7,7 @@
     <title>Our Services - KM Cleaning Services Kenya</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/brand-logo.css">
 </head>
 <body>
     <!-- Navigation -->
@@ -14,7 +15,7 @@
         <div class="container">
             <div class="nav-wrapper">
                 <a class="logo" href="index.html" aria-label="KM Cleaning Services home">
-                    <span class="logo-mark">KM</span><span>KM Cleaning Services</span>
+                    <img class="logo-image" src="assets/logo.svg" alt="" width="44" height="44"><span>KM Cleaning Services</span>
                 </a>
                 <button class="hamburger" type="button" aria-label="Toggle navigation" aria-controls="primary-navigation" aria-expanded="false">
                     <span></span><span></span><span></span>
@@ -24,6 +25,7 @@
                     <li><a href="#services" class="active">Services</a></li>
                     <li><a href="index.html#about">About</a></li>
                     <li><a href="index.html#contact">Contact</a></li>
+                    <li><a class="nav-signin" href="login.html">Sign in</a></li>
                 </ul>
             </div>
         </div>
@@ -57,9 +59,7 @@
                     <a class="btn btn-primary" href="index.html#contact">Book Now</a>
                 </div>
                 <div class="service-detail-image">
-                    <div class="placeholder-image">
-                        <i class="fas fa-home"></i>
-                    </div>
+                    <img src="assets/service-residential.svg" alt="Residential cleaning service">
                 </div>
             </div>
 
@@ -80,9 +80,7 @@
                     <a class="btn btn-primary" href="index.html#contact">Get Quote</a>
                 </div>
                 <div class="service-detail-image">
-                    <div class="placeholder-image">
-                        <i class="fas fa-building"></i>
-                    </div>
+                    <img src="assets/service-office.svg" alt="Commercial office cleaning service">
                 </div>
             </div>
 
@@ -103,9 +101,7 @@
                     <a class="btn btn-primary" href="index.html#contact">Book Now</a>
                 </div>
                 <div class="service-detail-image">
-                    <div class="placeholder-image">
-                        <i class="fas fa-soap"></i>
-                    </div>
+                    <img src="assets/service-deep.svg" alt="Deep cleaning service">
                 </div>
             </div>
 
@@ -126,9 +122,7 @@
                     <a class="btn btn-primary" href="index.html#contact">Book Now</a>
                 </div>
                 <div class="service-detail-image">
-                    <div class="placeholder-image">
-                        <i class="fas fa-window-maximize"></i>
-                    </div>
+                    <img src="assets/service-window.svg" alt="Window cleaning service">
                 </div>
             </div>
 
@@ -149,9 +143,7 @@
                     <a class="btn btn-primary" href="index.html#contact">Book Now</a>
                 </div>
                 <div class="service-detail-image">
-                    <div class="placeholder-image">
-                        <i class="fas fa-stairs"></i>
-                    </div>
+                    <img src="assets/service-upholstery.svg" alt="Carpet and upholstery cleaning service">
                 </div>
             </div>
 
@@ -172,9 +164,7 @@
                     <a class="btn btn-primary" href="index.html#contact">Book Now</a>
                 </div>
                 <div class="service-detail-image">
-                    <div class="placeholder-image">
-                        <i class="fas fa-check"></i>
-                    </div>
+                    <img src="assets/service-construction.svg" alt="Move-in and post-construction cleaning service">
                 </div>
             </div>
         </div>
@@ -306,6 +296,22 @@
         .btn-lg {
             padding: 15px 40px;
             font-size: 1.1rem;
+        }
+
+        .service-detail-image {
+            overflow: hidden;
+            min-height: 320px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: var(--mint);
+            box-shadow: 0 18px 40px rgba(7,59,50,.10);
+        }
+
+        .service-detail-image img {
+            width: 100%;
+            height: 100%;
+            min-height: 320px;
+            object-fit: cover;
         }
 
         .cta-section {
