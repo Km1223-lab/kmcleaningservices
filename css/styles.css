@@ -29,6 +29,8 @@ img { display: block; max-width: 100%; }
 .nav-menu { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
 .nav-menu a { text-decoration: none; color: var(--muted); font-size: 0.94rem; font-weight: 700; transition: color .2s ease; }
 .nav-menu a:hover { color: var(--green-bright); }
+.nav-menu .nav-sign-in { display: inline-flex; align-items: center; justify-content: center; padding: 9px 16px; border-radius: 6px; background: var(--green-bright); color: var(--white); }
+.nav-menu .nav-sign-in:hover { background: var(--green); color: var(--lime); }
 .hamburger { display: none; width: 44px; height: 44px; border: 0; border-radius: 8px; background: transparent; cursor: pointer; }
 .hamburger span { display: block; width: 24px; height: 2px; margin: 5px auto; background: var(--green); transition: transform .2s ease, opacity .2s ease; }
 .hamburger:focus-visible, a:focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; }
@@ -149,6 +151,7 @@ img { display: block; max-width: 100%; }
     .nav-menu.active { display: flex; }
     .nav-menu li + li { border-top: 1px solid var(--line); }
     .nav-menu a { display: block; padding: 12px 3px; }
+    .nav-menu .nav-sign-in { display: block; margin: 8px 0; padding: 10px 14px; text-align: center; }
     .hero { min-height: 640px; }
     .hero-layout { padding-top: 85px; padding-bottom: 95px; }
     .hero-content { width: min(100%, 620px); }
